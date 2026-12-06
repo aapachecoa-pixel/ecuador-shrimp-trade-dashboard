@@ -1,6 +1,42 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, CalendarDays, ChevronDown, ChevronsUpDown, CircleAlert, Maximize2, X } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, ChevronDown, ChevronsUpDown, CircleAlert, Maximize, Maximize2, Minimize, X } from 'lucide-react'
 import type { Dataset } from './workbook.ts'
+
+export function FullscreenControl() {
+  const [active, setActive] = useState(() => Boolean(document.fullscreenElement))
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    const sync = () => setActive(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
+
+  async function toggleFullscreen() {
+    setMessage('')
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen()
+      } else if (document.fullscreenEnabled) {
+        await document.documentElement.requestFullscreen()
+      } else {
+        setMessage('Full screen is unavailable in this browser.')
+      }
+    } catch {
+      setMessage('Could not change full screen. Open the dashboard in a browser tab and try again.')
+    }
+  }
+
+  const label = active ? 'Exit full screen' : 'Full screen'
+  const Icon = active ? Minimize : Maximize
+
+  return <div className="fullscreen-control">
+    <button className="button fullscreen-button" type="button" title={label} aria-label={label} onClick={toggleFullscreen}>
+      <Icon size={16} aria-hidden="true" /><span>{label}</span>
+    </button>
+    {message && <p className="fullscreen-message" role="status">{message}</p>}
+  </div>
+}
 
 export function YearField({ label, year, years, onChange }: {
   label: string; year: number; years: number[]; onChange: (value: number) => void

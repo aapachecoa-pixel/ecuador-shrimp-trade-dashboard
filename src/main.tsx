@@ -10,7 +10,7 @@ import { OverviewContext } from './overview-context.tsx'
 import { initialScenario, initialTradeYear, markets, period, type ScenarioInputs } from './model.ts'
 import { ScenarioLab } from './scenario.tsx'
 import { Overview, Trade, type RankMode } from './trade.tsx'
-import { Notice, YearField } from './ui.tsx'
+import { FullscreenControl, Notice, YearField } from './ui.tsx'
 import { useGoogleSheets } from './use-google-sheets.ts'
 import type { Dataset, LiveDataset } from './workbook.ts'
 import './style.css'
@@ -187,9 +187,12 @@ function App() {
           </label>
           <input ref={fileInput} id="workbook-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             className="sr-only" tabIndex={-1} aria-label="Select workbook file" onChange={chooseFile} />
-          <button className="button load-button" type="button" onClick={() => fileInput.current?.click()}>
-            <Upload size={15} aria-hidden="true" />{dataset ? 'Load another workbook' : 'Load workbook'}
-          </button>
+          <div className="masthead-actions">
+            <FullscreenControl />
+            <button className="button load-button" type="button" onClick={() => fileInput.current?.click()}>
+              <Upload size={15} aria-hidden="true" />{dataset ? 'Load another workbook' : 'Load workbook'}
+            </button>
+          </div>
         </div>
       </header>
       <main id="main-content" className="main">
