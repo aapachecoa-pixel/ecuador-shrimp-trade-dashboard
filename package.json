@@ -1,0 +1,35 @@
+{
+  "name": "ecuador-shrimp-trade-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode pages --outDir docs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/model.test.ts",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.2.8",
+    "d3-array": "3.2.4",
+    "d3-shape": "3.2.0",
+    "lucide-react": "0.468.0",
+    "qrcode": "1.5.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/d3-array": "3.2.1",
+    "@types/d3-shape": "3.1.7",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "jsqr": "1.4.0",
+    "playwright-core": "1.56.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.2"
+  }
+}
